@@ -1,0 +1,6 @@
+{
+  "name": "Neon Snake & Synth Player",
+  "description": "An interactive glitch-art retro-futuristic Snake grid game combined with a procedural synth audio player featuring raw pixelated fonts, CRT scanline tearing, and extreme Cyan vs Magenta contrast.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

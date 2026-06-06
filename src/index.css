@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Share Tech Mono", "Courier New", Courier, monospace;
+  --font-mono: "VT323", "Courier New", Courier, monospace;
+}
+
+@layer base {
+  body {
+    background-color: #05000a;
+    color: #00ffff;
+    image-rendering: pixelated;
+  }
+
+  /* Custom Glitch Keyframes & Special Utilities */
+  @keyframes glitch-skew {
+    0% { transform: skew(0deg); }
+    10% { transform: skew(2deg) translate(2px, 0); }
+    12% { transform: skew(-3deg) translate(-2px, 1px); }
+    15% { transform: skew(0deg); }
+    70% { transform: skew(0deg); }
+    71% { transform: skew(-5deg) translate(-3px, -1px); }
+    73% { transform: skew(3deg) translate(3px, 1px); }
+    75% { transform: skew(0deg); }
+    100% { transform: skew(0deg); }
+  }
+
+  @keyframes screen-tear {
+    0% {
+      clip-path: inset(40% 0 61% 0);
+      transform: skew(0.3deg) translate(-1px, 0);
+    }
+    10% {
+      clip-path: inset(92% 0 1% 0);
+      transform: skew(-2deg) translate(4px, -1px);
+    }
+    20% {
+      clip-path: inset(25% 0 58% 0);
+      transform: skew(1deg) translate(-2px, 1px);
+    }
+    30% {
+      clip-path: inset(75% 0 5% 0);
+      transform: skew(-0.5deg) translate(1px, 0);
+    }
+    40% {
+      clip-path: inset(3% 0 92% 0);
+      transform: skew(3deg) translate(-5px, 2px);
+    }
+    50% {
+      clip-path: inset(58% 0 34% 0);
+      transform: skew(-1deg) translate(2px, -1px);
+    }
+    60% {
+      clip-path: inset(85% 0 5% 0);
+      transform: skew(0deg);
+    }
+    70% {
+      clip-path: inset(12% 0 85% 0);
+      transform: skew(4deg) translate(3px, 2px);
+    }
+    80% {
+      clip-path: inset(62% 0 25% 0);
+      transform: skew(-2deg) translate(-3px, -1px);
+    }
+    90% {
+      clip-path: inset(4% 0 90% 0);
+      transform: skew(0.5deg) translate(1px, 0);
+    }
+    100% {
+      clip-path: inset(40% 0 61% 0);
+      transform: skew(0.3deg) translate(-1px, 0);
+    }
+  }
+
+  @keyframes static-noise {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100%); }
+  }
+
+  @keyframes jitter {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-1px, -1px); }
+    20% { transform: translate(1px, 1px); }
+    30% { transform: translate(-2px, 1px); }
+    40% { transform: translate(1px, -1px); }
+    50% { transform: translate(-1px, 2px); }
+    60% { transform: translate(2px, 1px); }
+  }
+
+  .animate-glitch {
+    animation: glitch-skew 3s infinite linear alternate-reverse;
+  }
+
+  .animate-screen-tear {
+    animation: screen-tear 2s infinite linear alternate-reverse;
+  }
+
+  .animate-jitter {
+    animation: jitter 0.15s infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 15s linear infinite;
+  }
+
+  /* Scanline simulation Overlay overlay */
+  .crt-scanlines {
+    position: relative;
+    overflow: hidden;
+  }
+  .crt-scanlines::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.4) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+    background-size: 100% 3px, 5px 100%;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  .magenta-shadow {
+    box-shadow: 0 0 10px #ff00ff, inset 0 0 5px #ff00ff;
+  }
+
+  .cyan-shadow {
+    box-shadow: 0 0 10px #00ffff, inset 0 0 5px #00ffff;
+  }
+}
